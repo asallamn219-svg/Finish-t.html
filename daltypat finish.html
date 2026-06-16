@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طعامك الصحي - الوجبات اليومية</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f9f5f0;
+            --card-bg: #FFFFFF;
+            --primary: #b45f3b;
+            --primary-light: #d4835e;
+            --primary-dark: #8b3a1f;
+            --text: #2c1f16;
+            --text-light: #4a3028;
+            --text-muted: #6b5548;
+            --border: #fad5be;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-md: 0 6px 20px rgba(0,0,0,0.06);
+            --radius: 14px;
+            --radius-lg: 20px;
+            --transition: 0.3s ease;
+            --breakfast-bg: #fff4e6;
+            --breakfast-header: #f0a04b;
+            --lunch-bg: #e9f5e9;
+            --lunch-header: #6a994e;
+            --dinner-bg: #f3e8ff;
+            --dinner-header: #9c89b8;
+            --drinks-bg: #e6f2f8;
+            --drinks-header: #3a7ca5;
+            --fruits-bg: #fff0f0;
+            --fruits-header: #c44569;
+            --daily-bg: #fff9f0;
+            --daily-accent: #d4835e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Cairo', 'Amiri', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            color: var(--text);
+            padding: 16px;
+            line-height: 1.7;
+        }
+        .app-container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+        .top-bar {
+            display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px;
+            background: rgba(255,250,240,0.95); backdrop-filter: blur(10px);
+            padding: 12px 20px; border-radius: 60px;
+            box-shadow: var(--shadow-md); border: 1px solid var(--border);
+        }
+        .app-title { display: flex; align-items: center; gap: 10px; font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+        .card {
+            background: var(--card-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+            padding: 20px 18px; border: 1px solid var(--border);
+        }
+        .card-header { font-family: 'El Messiri', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 14px; text-align: center; }
+        .accordion-main {
+            border-radius: var(--radius); overflow: hidden;
+            box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+        }
+        .main-header {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+            color: #fff; padding: 14px 18px; cursor: pointer;
+            font-family: 'El Messiri', sans-serif; font-size: 1.2rem; font-weight: 700;
+            display: flex; align-items: center; justify-content: space-between;
+            transition: var(--transition); user-select: none;
+        }
+        .main-header:hover { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+        .main-header i { transition: transform 0.4s ease; font-size: 1.1rem; }
+        .main-content {
+            max-height: 0; overflow: hidden; transition: max-height 0.6s ease-in-out; background: #fffdf9;
+        }
+        .section-header {
+            padding: 12px 18px; cursor: pointer; font-weight: 700;
+            font-family: 'El Messiri', sans-serif; font-size: 1.1rem;
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid rgba(0,0,0,0.05); transition: var(--transition); user-select: none;
+        }
+        .section-header i { transition: transform 0.4s ease; }
+        .section-content {
+            max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out;
+        }
+        .breakfast-section .section-header { background: var(--breakfast-header); color: #fff; }
+        .breakfast-section .section-content { background: var(--breakfast-bg); }
+        .lunch-section .section-header { background: var(--lunch-header); color: #fff; }
+        .lunch-section .section-content { background: var(--lunch-bg); }
+        .dinner-section .section-header { background: var(--dinner-header); color: #fff; }
+        .dinner-section .section-content { background: var(--dinner-bg); }
+        .drinks-section .section-header { background: var(--drinks-header); color: #fff; }
+        .drinks-section .section-content { background: var(--drinks-bg); }
+        .fruits-section .section-header { background: var(--fruits-header); color: #fff; }
+        .fruits-section .section-content { background: var(--fruits-bg); }
+
+        .meal-item {
+            display: flex; flex-direction: column; gap: 6px;
+            padding: 12px 16px; border-bottom: 1px dashed rgba(0,0,0,0.08); transition: var(--transition);
+        }
+        .meal-item:last-child { border-bottom: none; }
+        .meal-item:hover { background: rgba(255,255,255,0.6); }
+        .meal-header { display: flex; align-items: center; gap: 10px; }
+        .meal-num {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 28px; height: 28px; background: rgba(0,0,0,0.08); border-radius: 50%;
+            font-weight: 700; font-size: 0.85rem; color: var(--text); flex-shrink: 0;
+        }
+        .meal-desc { font-size: 0.95rem; font-weight: 600; color: var(--text); line-height: 1.6; flex:1; }
+        .meal-ingredients {
+            font-size: 0.85rem; color: var(--text-light); background: rgba(255,255,255,0.7);
+            padding: 8px 12px; border-radius: 12px; line-height: 1.7; word-break: break-word;
+            overflow-wrap: break-word; white-space: normal; display: block;
+        }
+        .meal-item.custom { border-right: 4px solid var(--primary-light); background: rgba(255,245,235,0.6); }
+        .delete-meal-btn {
+            background: none; border: none; color: #c0392b; cursor: pointer; font-size: 1.1rem;
+            padding: 0 5px; opacity: 0.6; transition: opacity 0.2s;
+        }
+        .delete-meal-btn:hover { opacity: 1; }
+        .add-meal-btn {
+            background: var(--primary-light); color: #fff; border: none; border-radius: 30px;
+            padding: 8px 16px; font-family: 'Cairo', sans-serif; font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+            margin: 8px 16px; transition: var(--transition);
+        }
+        .add-meal-btn:hover { background: var(--primary-dark); }
+        .add-meal-form {
+            padding: 12px 16px; border-top: 1px solid rgba(0,0,0,0.1);
+            display: none; flex-direction: column; gap: 8px;
+        }
+        .add-meal-form.active { display: flex; }
+        .add-meal-form input {
+            padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px;
+            font-family: inherit; font-size: 0.9rem;
+        }
+        .add-meal-form button {
+            align-self: flex-end; background: var(--primary); color: #fff; border: none;
+            padding: 6px 18px; border-radius: 20px; cursor: pointer; font-weight: 600;
+        }
+
+        .scroll-top-btn {
+            display: flex; justify-content: center; align-items: center;
+            padding: 10px; cursor: pointer; color: var(--primary-dark); font-size: 1.5rem;
+            background: rgba(0,0,0,0.03); border-radius: 0 0 var(--radius) var(--radius);
+            transition: var(--transition); margin-top: -1px;
+        }
+        .scroll-top-btn:hover { background: rgba(0,0,0,0.06); }
+
+        .footer-note { text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+
+        .daily-drink-card {
+            background: linear-gradient(135deg, #fff9f0 0%, #fff4e6 100%);
+            border: 2px solid var(--daily-accent);
+            border-radius: var(--radius-lg);
+            padding: 20px 16px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .daily-drink-header {
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; font-family: 'El Messiri', sans-serif;
+            font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 12px;
+        }
+        .daily-date { text-align: center; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
+        .daily-essentials { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+        .daily-pill {
+            background: rgba(255,255,255,0.8); border: 1px solid var(--border);
+            border-radius: 30px; padding: 8px 14px; font-size: 0.85rem;
+            display: flex; align-items: center; gap: 6px; flex: 1; min-width: 140px;
+        }
+        .daily-pill i { color: var(--drinks-header); }
+        .daily-variable {
+            background: #ffffff; border: 2px dashed var(--daily-accent);
+            border-radius: 16px; padding: 14px; margin-top: 12px; text-align: center; position: relative;
+        }
+        .daily-variable .var-title { font-weight: 700; color: var(--primary-dark); font-size: 1rem; margin-bottom: 4px; }
+        .daily-variable .var-ingredients { font-size: 0.85rem; color: var(--text-light); margin-bottom: 6px; }
+        .daily-variable .var-benefit { font-size: 0.8rem; color: var(--text-muted); font-style: italic; }
+        .randomize-btn {
+            position: absolute; top: 8px; left: 8px; background: var(--primary-light);
+            color: #fff; border: none; border-radius: 50%; width: 32px; height: 32px;
+            font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: var(--transition); box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .randomize-btn:hover { background: var(--primary-dark); transform: rotate(30deg); }
+
+        .drinks-subsection { margin-bottom: 20px; }
+        .drinks-subsection h3 {
+            font-family: 'El Messiri', sans-serif; color: var(--drinks-header);
+            margin: 10px 14px 6px; font-size: 1.1rem; border-bottom: 2px solid var(--drinks-header);
+            padding-bottom: 4px; display: inline-block;
+        }
+        .drink-item {
+            padding: 14px 16px; border-bottom: 1px solid rgba(0,0,0,0.06); background: rgba(255,255,255,0.5);
+        }
+        .drink-item:last-child { border-bottom: none; }
+        .drink-time { font-weight: 700; color: var(--drinks-header); margin-bottom: 6px; font-size: 1rem; display: flex; align-items: center; gap: 6px; }
+        .drink-desc { font-size: 0.9rem; color: var(--text-light); margin-bottom: 6px; }
+        .drink-benefit { font-size: 0.8rem; color: var(--text-muted); font-style: italic; padding-right: 8px; border-right: 2px solid var(--drinks-header); }
+
+        /* تنسيق قسم الفاكهة الموسمية */
+        .fruit-controls {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 16px; background: rgba(255,255,255,0.7); flex-wrap: wrap;
+        }
+        .fruit-nav-btn {
+            background: var(--fruits-header); color: #fff; border: none;
+            border-radius: 50%; width: 36px; height: 36px; font-size: 1.1rem;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: var(--transition);
+        }
+        .fruit-nav-btn:hover { background: #a0334f; }
+        .fruit-month-select {
+            padding: 6px 12px; border: 1px solid var(--border); border-radius: 20px;
+            font-family: inherit; font-size: 0.9rem; background: white; cursor: pointer;
+        }
+        .fruit-month-label {
+            font-weight: 700; color: var(--fruits-header); font-size: 1.1rem; min-width: 100px; text-align: center;
+        }
+        .fruit-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 16px; border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 1rem; font-weight: 500;
+        }
+        .fruit-item i { color: var(--fruits-header); font-size: 1.3rem; width: 24px; text-align: center; }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="top-bar">
+        <div class="app-title"><i class="fas fa-heartbeat" style="color:#b45f3b;"></i> طعامك الصحي</div>
+    </div>
+    <div class="card">
+        <div class="card-header">📋 الوجبات اليومية — قائمة الوجبات الصحية والمشروبات</div>
+        <div class="accordion-main" id="mainAccordion">
+            <div class="main-header" onclick="toggleMainAccordion()">
+                <span>🍽️ جميع الوجبات والمشروبات الصحية</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="main-content open" id="mainContent">
+                <div class="accordion-section breakfast-section">
+                    <div class="section-header" onclick="toggleSection(this)">
+                        <span>🌅 الفطار الصحي (٢٠ وجبة)</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="section-content" id="breakfastContent">
+                        <div id="breakfastList"></div>
+                        <div class="scroll-top-btn" onclick="collapseSection(this.closest('.accordion-section').querySelector('.section-header'))" title="طي القسم">⬆️</div>
+                    </div>
+                </div>
+                <div class="accordion-section lunch-section">
+                    <div class="section-header" onclick="toggleSection(this)">
+                        <span>☀️ الغداء الصحي (٢٠ وجبة)</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="section-content" id="lunchContent">
+                        <div id="lunchList"></div>
+                        <div class="scroll-top-btn" onclick="collapseSection(this.closest('.accordion-section').querySelector('.section-header'))" title="طي القسم">⬆️</div>
+                    </div>
+                </div>
+                <div class="accordion-section dinner-section">
+                    <div class="section-header" onclick="toggleSection(this)">
+                        <span>🌙 العشاء الصحي (٢٠ وجبة)</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="section-content" id="dinnerContent">
+                        <div id="dinnerList"></div>
+                        <div class="scroll-top-btn" onclick="collapseSection(this.closest('.accordion-section').querySelector('.section-header'))" title="طي القسم">⬆️</div>
+                    </div>
+                </div>
+                <div class="accordion-section fruits-section">
+                    <div class="section-header" onclick="toggleSection(this)">
+                        <span>🍇 فاكهة الموسم</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="section-content" id="fruitsContent">
+                        <div id="fruitsList"></div>
+                    </div>
+                </div>
+                <div class="accordion-section drinks-section">
+                    <div class="section-header" onclick="toggleSection(this)">
+                        <span>🍵 المشروبات الصحية</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="section-content" id="drinksContent">
+                        <div id="dailyDrinkCard"></div>
+                        <div id="drinksList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-note">
+        ✅ دستور الطيبات: لا تجفيف، لا إيقاف دواء بلا متابعة، لا سكريات زائدة، لا تدخين، ولا تحريم لما أحل الله.
+    </div>
+</div>
+<script>
+    (function() {
+        // البيانات الأساسية للوجبات
+        const baseMeals = {
+            breakfast: [
+                { desc:'بيض أومليت بزيت الزيتون + خبز حبة كاملة + كوب لبن', ingredients:'2 بيضة (100 جم) – رغيف خبز حبة كاملة (60 جم) – كوب لبن (200 مل)' },
+                { desc:'فول مدمس بزيت الزيتون + جرجير + شاي بحليب', ingredients:'4 ملاعق فول (120 جم) – 1 ملعقة زيت زيتون (15 مل) – حزمة جرجير (50 جم) – شاي بحليب (200 مل)' },
+                { desc:'زبادي طبيعي مع عسل + توست ردة + شاي', ingredients:'علبة زبادي (150 جم) – 1 ملعقة عسل (20 جم) – 2 شريحة توست ردة (60 جم) – شاي (200 مل)' },
+                { desc:'جبنة بيضاء قليلة الملح + خيار وطماطم + خبز بلدي', ingredients:'50 جم جبنة بيضاء – 1 خيار (100 جم) – 1 طماطم (100 جم) – رغيف خبز بلدي (80 جم)' },
+                { desc:'عدس مطبوخ + بصل محمر بزيت الزيتون + خبز', ingredients:'كوب عدس مطبوخ (200 جم) – 1 بصلة (100 جم) – 1 ملعقة زيت زيتون (15 مل) – رغيف خبز (60 جم)' },
+                { desc:'توست ردة بأفوكادو مهروس + فواكه مشكلة + كوب لبن', ingredients:'نصف أفوكادو (50 جم) – 2 شريحة توست ردة (60 جم) – تفاحة وموزة (150 جم) – كوب لبن (200 مل)' },
+                { desc:'شكشوكة بيض بالطماطم + خبز + شاي', ingredients:'2 بيضة (100 جم) – 2 طماطم (200 جم) – رغيف خبز (60 جم) – شاي (200 مل)' },
+                { desc:'فلافل مشوية بالفرن + سلطة طحينة + خبز', ingredients:'4 قطع فلافل (100 جم) – 2 ملعقة طحينة (30 جم) – رغيف خبز (60 جم)' },
+                { desc:'بيض مسلوق + جبنة قريش + عيش سن', ingredients:'2 بيضة (100 جم) – 100 جم جبنة قريش – رغيف عيش سن (60 جم)' },
+                { desc:'مهلبية بالعسل + مكسرات نيئة + شاي بحليب', ingredients:'كوب مهلبية (200 مل) – 1 ملعقة عسل (20 جم) – 20 جم مكسرات – شاي بحليب (200 مل)' },
+                { desc:'بليلة باللبن + عسل + مكسرات', ingredients:'نصف كوب بليلة (100 جم) – كوب لبن (200 مل) – 1 ملعقة عسل (20 جم) – 15 جم مكسرات' },
+                { desc:'جبنة رومي مخفضة الدسم + زيتون + خبز + شاي', ingredients:'50 جم جبنة رومي – 10 حبات زيتون (30 جم) – رغيف خبز (60 جم) – شاي (200 مل)' },
+                { desc:'عجة بالخضار بزيت الزيتون + خبز + كوب لبن', ingredients:'2 بيضة (100 جم) – 1 كوسة (100 جم) – 1 ملعقة زيت زيتون (15 مل) – رغيف خبز (60 جم) – كوب لبن (200 مل)' },
+                { desc:'شوفان كامل باللبن + موز + عسل', ingredients:'نصف كوب شوفان (60 جم) – كوب لبن (200 مل) – موزة (100 جم) – 1 ملعقة عسل (20 جم)' },
+                { desc:'بطاطس مسلوقة + بيض + سلطة خضراء', ingredients:'2 بطاطس (200 جم) – 2 بيضة (100 جم) – طبق سلطة (طماطم+خيار 150 جم)' },
+                { desc:'توست ردة بزبدة الفول السوداني الطبيعية + شرائح موز + شاي', ingredients:'2 شريحة توست ردة (60 جم) – 2 ملعقة زبدة فول سوداني (30 جم) – موزة (100 جم) – شاي (200 مل)' },
+                { desc:'بيض مخفوق مع قطع دجاج مشوية + خبز + شاي', ingredients:'2 بيضة (100 جم) – 50 جم دجاج مشوي – رغيف خبز (60 جم) – شاي (200 مل)' },
+                { desc:'فول بزيت الزيتون + طحينة + خبز', ingredients:'4 ملاعق فول (120 جم) – 1 ملعقة زيت زيتون (15 مل) – 1 ملعقة طحينة (15 جم) – رغيف خبز (60 جم)' },
+                { desc:'ساندوتش خبز حبة كاملة بجبنة وخيار + كوب لبن', ingredients:'رغيف خبز حبة كاملة (60 جم) – 50 جم جبنة – 1 خيار (100 جم) – كوب لبن (200 مل)' },
+                { desc:'بان كيك الشوفان بالعسل + شاي بحليب', ingredients:'3 قطع بان كيك (100 جم دقيق شوفان) – 1 ملعقة عسل (20 جم) – شاي بحليب (200 مل)' },
+            ],
+            lunch: [
+                { desc:'دجاج مشوي + أرز بني + سلطة خضراء', ingredients:'150 جم صدر دجاج مشوي – كوب أرز بني مطبوخ (150 جم) – طبق سلطة (طماطم+خيار+فلفل 200 جم)' },
+                { desc:'لحم ضأن مشوي + بطاطس مهروسة بزيت الزيتون + خضار مطبوخ', ingredients:'150 جم لحم – 2 بطاطس (200 جم) – 1 ملعقة زيت زيتون (15 مل) – جزر وكوسة مطبوخة (150 جم)' },
+                { desc:'سمك بلطي مشوي + أرز أبيض + خضار سوتيه', ingredients:'سمكة بلطي (250 جم) – كوب أرز (150 جم) – كوسة وجزر سوتيه (150 جم)' },
+                { desc:'كبد مطبوخ بصلصة خفيفة + طحينة + سلطة + خبز', ingredients:'150 جم كبد – 2 ملعقة طحينة (30 جم) – سلطة (100 جم) – رغيف خبز (60 جم)' },
+                { desc:'حمام محشي فريك + شوربة خضار', ingredients:'حمامة محشية (200 جم) – نصف كوب فريك (80 جم) – كوب شوربة خضار (200 مل)' },
+                { desc:'مكرونة حبة كاملة بالصلصة + لحم مفروم + سلطة', ingredients:'طبق مكرونة (100 جم جاف) – 100 جم لحم مفروم – صلصة طماطم (100 مل) – سلطة (100 جم)' },
+                { desc:'أرز مع كابوريا مطهوة بصلصة خفيفة + خضار مطبوخ', ingredients:'كوب أرز (150 جم) – 150 جم كابوريا – خضار مطبوخ (150 جم)' },
+                { desc:'ملوخية + أرز + دجاج مسلوق', ingredients:'طبق ملوخية (200 جم) – كوب أرز (150 جم) – 150 جم دجاج مسلوق' },
+                { desc:'محشي كرنب + لحم + شوربة طماطم', ingredients:'3 قطع محشي (150 جم) – 100 جم لحم – كوب شوربة طماطم (200 مل)' },
+                { desc:'كشري صحي (أرز+عدس+مكرونة حبة كاملة+صلصة+بصل محمر بدون قلي)', ingredients:'نصف كوب أرز (75 جم) – نصف كوب عدس (75 جم) – نصف كوب مكرونة (75 جم) – صلصة (100 مل) – بصل محمر (50 جم)' },
+                { desc:'مسقعة مشوية بالفرن + أرز أبيض + سلطة زبادي', ingredients:'قطعتين مسقعة (200 جم) – كوب أرز (150 جم) – كوب سلطة زبادي (150 جم)' },
+                { desc:'صيادية سمك فيليه بالفرن + أرز + سلطة طحينة', ingredients:'فيليه سمك (200 جم) – كوب أرز (150 جم) – 2 ملعقة طحينة (30 جم)' },
+                { desc:'مكرونة بشاميل خفيف (حليب قليل الدسم وجبن قليل الدسم) + لحم مفروم', ingredients:'طبق مكرونة (100 جم جاف) – بشاميل خفيف (200 مل حليب + 20 جم جبن) – 100 جم لحم مفروم' },
+                { desc:'بامية باللحم + أرز + سلطة خضراء', ingredients:'طبق بامية (200 جم) – 100 جم لحم – كوب أرز (150 جم) – سلطة (100 جم)' },
+                { desc:'طاجن بطاطس باللحم المفروم في الفرن', ingredients:'2 بطاطس (200 جم) – 120 جم لحم مفروم – 1 بصلة (100 جم) – صلصة (50 مل)' },
+                { desc:'صدر دجاج مشوي بالبقسماط + مكرونة حبة كاملة + سلطة', ingredients:'صدر دجاج (150 جم) – طبق مكرونة (100 جم جاف) – سلطة (100 جم)' },
+                { desc:'كفتة مشوية + أرز + سلطة طحينة', ingredients:'150 جم كفتة – كوب أرز (150 جم) – 2 ملعقة طحينة (30 جم)' },
+                { desc:'جمبري مشوي بالبخار + أرز + سلطة خضراء', ingredients:'200 جم جمبري – كوب أرز (150 جم) – سلطة (100 جم)' },
+                { desc:'فاصوليا بيضاء بالصلصة + أرز', ingredients:'طبق فاصوليا (200 جم) – صلصة طماطم (100 مل) – كوب أرز (150 جم)' },
+                { desc:'شيش طاووق مشوي + أرز + خبز + ثومية بالزبادي', ingredients:'150 جم شيش طاووق – كوب أرز (150 جم) – رغيف خبز (60 جم) – 2 ملعقة ثومية (30 جم)' },
+            ],
+            dinner: [
+                { desc:'بيض مسلوق + جبنة قريش + خبز + شاي بحليب', ingredients:'2 بيضة (100 جم) – 100 جم جبنة قريش – رغيف خبز (60 جم) – شاي بحليب (200 مل)' },
+                { desc:'زبادي + فواكه مشكلة + عسل', ingredients:'علبة زبادي (150 جم) – تفاح وموز (150 جم) – 1 ملعقة عسل (20 جم)' },
+                { desc:'فول بزيت الزيتون والليمون + خبز + شاي', ingredients:'4 ملاعق فول (120 جم) – 1 ملعقة زيت زيتون (15 مل) – عصير ليمونة – رغيف خبز (60 جم) – شاي (200 مل)' },
+                { desc:'توست ردة بجبنة بيضاء + خيار + شاي', ingredients:'2 شريحة توست ردة (60 جم) – 50 جم جبنة بيضاء – 1 خيار (100 جم) – شاي (200 مل)' },
+                { desc:'بطاطا مشوية + زبادي', ingredients:'حبة بطاطا كبيرة (250 جم) – علبة زبادي (150 جم)' },
+                { desc:'شوربة عدس + خبز محمص بدون زيت', ingredients:'كوب شوربة عدس (250 مل) – 2 شريحة توست محمص (60 جم)' },
+                { desc:'سلطة تونة بالماء + خبز + شاي أخضر', ingredients:'علبة تونة بالماء (100 جم) – سلطة (طماطم+خيار 150 جم) – رغيف خبز (60 جم) – شاي أخضر (200 مل)' },
+                { desc:'أومليت بالجبنة + خبز + كوب لبن', ingredients:'2 بيضة (100 جم) – 30 جم جبنة – رغيف خبز (60 جم) – كوب لبن (200 مل)' },
+                { desc:'ساندوتش جبنة مشوي + شاي', ingredients:'رغيف خبز (60 جم) – 50 جم جبنة – شاي (200 مل)' },
+                { desc:'فواكه موسمية + زبادي + مكسرات', ingredients:'تفاح وموز (200 جم) – علبة زبادي (150 جم) – 20 جم مكسرات' },
+                { desc:'بيض عيون + بطاطس مشوية بالفرن + سلطة', ingredients:'2 بيضة (100 جم) – 2 بطاطس (200 جم) – سلطة (100 جم)' },
+                { desc:'شوربة خضار + توست بالثوم', ingredients:'كوب شوربة خضار (250 مل) – 2 شريحة توست (60 جم) – فص ثوم' },
+                { desc:'جبنة رومي مخفضة الدسم + عسل أسود + خبز + شاي', ingredients:'50 جم جبنة رومي – 1 ملعقة عسل أسود (20 جم) – رغيف خبز (60 جم) – شاي (200 مل)' },
+                { desc:'كوب لبن دافئ + تمر + مكسرات', ingredients:'كوب لبن (200 مل) – 5 تمرات (50 جم) – 15 جم مكسرات' },
+                { desc:'بيض مخفوق + خضار سوتيه + توست', ingredients:'2 بيضة (100 جم) – كوسة وجزر (150 جم) – 2 شريحة توست (60 جم)' },
+                { desc:'كبة لبنية مشوية بالفرن (شوربة كبة باللبن)', ingredients:'كوب شوربة كبة لبنية (250 مل) – 80 جم لحم مفروم' },
+                { desc:'سلطة فتوش + خبز محمص بدون زيت', ingredients:'طبق فتوش (خيار+طماطم+بصل+خبز محمص 200 جم)' },
+                { desc:'بطاطس مسلوقة + جبنة + زيت زيتون', ingredients:'2 بطاطس (200 جم) – 50 جم جبنة – 1 ملعقة زيت زيتون (15 مل)' },
+                { desc:'شوفان باللبن + عسل + فواكه', ingredients:'نصف كوب شوفان (60 جم) – كوب لبن (200 مل) – 1 ملعقة عسل (20 جم) – تفاحة (100 جم)' },
+                { desc:'طبق حمص بالشطة + خبز + شاي', ingredients:'كوب حمص (200 جم) – شطة (حسب الرغبة) – رغيف خبز (60 جم) – شاي (200 مل)' },
+            ]
+        };
+
+        // المشروبات
+        const drinks = {
+            essentials: [
+                { time:'🌅 على الريق', name:'ماء بالليمون وزيت الزيتون', ingredients:'1 كوب ماء دافئ (250 مل) + عصير نصف ليمونة + نصف ملعقة صغيرة زيت زيتون بكر (2.5 مل)', benefit:'التطهير الصباحي وتنشيط الكبد.' },
+                { time:'☀️ الضحى (بعد الإفطار بساعتين)', name:'القهوة', ingredients:'فنجان قهوة متوسط (150 مل) بدون سكر', benefit:'وقود الدماغ والتركيز ومضادات الأكسدة.' },
+                { time:'☀️ بعد الغداء بـ 30 دقيقة', name:'المزيج الذهبي', ingredients:'نصف ملعقة صغيرة من المزيج (كركم 125 جم + زنجبيل 50 جم + فلفل أسود 3.5 جم + قرنفل 3.5 جم) في كوب حليب دافئ أو ماء ساخن مع 3 قطرات زيت جوز هند', benefit:'درع المناعة وإطفاء الالتهابات.' }
+            ],
+            variables: [
+                { time:'🌿 يوم الصدر', name:'شاي الزعتر البري', ingredients:'ملعقة صغيرة زعتر بري مجفف في كوب ماء ساخن (250 مل) يغطى 7 دقائق', benefit:'يوسع الشعب ويطهر الرئتين.' },
+                { time:'🌼 يوم الكلى', name:'شاي الهندباء', ingredients:'ملعقة صغيرة جذور هندباء في كوب ماء ساخن (250 مل)', benefit:'يفلتر الكلى ويطرد السوائل المحتبسة.' },
+                { time:'🍒 يوم القلب', name:'الكركديه البارد', ingredients:'ملعقة كبيرة كركديه تنقع في كوب ماء فاتر (250 مل) لمدة ساعتين', benefit:'يضبط الضغط ويحمي الأوعية.' },
+                { time:'🌙 يوم النوم', name:'البابونج', ingredients:'ملعقة صغيرة أزهار بابونج في كوب ماء ساخن (250 مل) يغطى 5 دقائق', benefit:'يخفض التوتر ويهدئ الأعصاب.' },
+                { time:'🥬 يوم الأوكسجين', name:'العصير الأخضر', ingredients:'حزمة بقدونس + كرفس + نصف خيارة + ليمونة تخلط مع أليافها', benefit:'ينقي الدم ويزود الجسم بالأوكسجين.' }
+            ]
+        };
+
+        // فاكهة الموسم حسب الشهر (من 0 = يناير إلى 11 = ديسمبر)
+        const seasonalFruits = [
+            ['برتقال', 'يوسفي', 'جريب فروت', 'كيوي', 'رمان'],
+            ['برتقال', 'يوسفي', 'كيوي', 'فراولة', 'جوافة'],
+            ['فراولة', 'جوافة', 'موز', 'برتقال', 'بطيخ (أواخر)'],
+            ['بطيخ', 'شمام', 'خوخ', 'مشمش', 'فراولة'],
+            ['خوخ', 'مشمش', 'بطيخ', 'شمام', 'عنب', 'مانجو'],
+            ['مانجو', 'عنب', 'بطيخ', 'شمام', 'تين', 'خوخ'],
+            ['مانجو', 'عنب', 'تين', 'بطيخ', 'شمام', 'كمثرى'],
+            ['عنب', 'تين', 'مانجو', 'كمثرى', 'تفاح', 'خوخ'],
+            ['تفاح', 'كمثرى', 'عنب', 'تين', 'رمان', 'بلح'],
+            ['رمان', 'تفاح', 'كمثرى', 'بلح', 'جريب فروت', 'يوسفي'],
+            ['رمان', 'برتقال', 'يوسفي', 'كيوي', 'تفاح', 'جريب فروت'],
+            ['برتقال', 'يوسفي', 'كيوي', 'رمان', 'جريب فروت', 'بلح']
+        ];
+
+        const monthNames = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+        const fruitIcons = {
+            'برتقال': '🍊', 'يوسفي': '🍊', 'جريب فروت': '🍊', 'كيوي': '🥝', 'رمان': '🍎',
+            'فراولة': '🍓', 'جوافة': '🍐', 'موز': '🍌', 'بطيخ': '🍉', 'شمام': '🍈',
+            'خوخ': '🍑', 'مشمش': '🍑', 'عنب': '🍇', 'مانجو': '🥭', 'تين': '🍈',
+            'كمثرى': '🍐', 'تفاح': '🍏', 'بلح': '🌴'
+        };
+
+        // متغير لتتبع الشهر المعروض (يبدأ بالشهر الحالي)
+        let currentFruitMonth = new Date().getMonth();
+
+        function renderSeasonalFruits() {
+            const container = document.getElementById('fruitsList');
+            if (!container) return;
+            const monthIndex = currentFruitMonth;
+            const fruits = seasonalFruits[monthIndex] || [];
+            
+            let html = `<div class="fruit-controls">
+                <button class="fruit-nav-btn" onclick="changeFruitMonth(-1)"><i class="fas fa-chevron-right"></i></button>
+                <span class="fruit-month-label">${monthNames[monthIndex]}</span>
+                <button class="fruit-nav-btn" onclick="changeFruitMonth(1)"><i class="fas fa-chevron-left"></i></button>
+                <select class="fruit-month-select" onchange="jumpToMonth(this.value)">
+                    ${monthNames.map((name, idx) => `<option value="${idx}" ${idx === monthIndex ? 'selected' : ''}>${name}</option>`).join('')}
+                </select>
+            </div>`;
+            
+            fruits.forEach(fruit => {
+                const icon = fruitIcons[fruit] || '🍎';
+                html += `<div class="fruit-item"><i>${icon}</i> <span>${fruit}</span></div>`;
+            });
+            
+            container.innerHTML = html;
+            // تحديث ارتفاع القسم إذا كان مفتوحاً
+            const content = document.getElementById('fruitsContent');
+            if (content && content.classList.contains('open')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            }
+        }
+
+        // دوال التنقل بين الشهور
+        window.changeFruitMonth = function(delta) {
+            currentFruitMonth = (currentFruitMonth + delta + 12) % 12;
+            renderSeasonalFruits();
+        };
+        window.jumpToMonth = function(value) {
+            currentFruitMonth = parseInt(value, 10);
+            renderSeasonalFruits();
+        };
+
+        // إدارة الوجبات المخصصة
+        const STORAGE_KEY = 'ta3amak_custom_meals';
+        let customMeals = { breakfast: [], lunch: [], dinner: [] };
+
+        function loadCustomMeals() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    if (parsed.breakfast) customMeals.breakfast = parsed.breakfast;
+                    if (parsed.lunch) customMeals.lunch = parsed.lunch;
+                    if (parsed.dinner) customMeals.dinner = parsed.dinner;
+                } catch(e) {}
+            }
+        }
+        function saveCustomMeals() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(customMeals));
+        }
+
+        // دوال فتح وإغلاق الأكورديون للأقسام الداخلية
+        function openSection(content) {
+            if (!content.classList.contains('open')) {
+                content.classList.add('open');
+                content.style.maxHeight = content.scrollHeight + 'px';
+            }
+        }
+        function closeSection(content) {
+            content.classList.remove('open');
+            content.style.maxHeight = '0';
+        }
+
+        // عرض قائمة الوجبات مع إمكانية الإضافة
+        function renderMealList(category) {
+            const listId = category + 'List';
+            const container = document.getElementById(listId);
+            if (!container) return;
+            const base = baseMeals[category];
+            const custom = customMeals[category] || [];
+            const allMeals = [...base, ...custom];
+
+            let html = '';
+            allMeals.forEach((meal, index) => {
+                const isCustom = index >= base.length;
+                const customClass = isCustom ? ' custom' : '';
+                html += `<div class="meal-item${customClass}">
+                    <div class="meal-header">
+                        <span class="meal-num">${index + 1}</span>
+                        <span class="meal-desc">${meal.desc}</span>
+                        ${isCustom ? `<button class="delete-meal-btn" onclick="deleteMeal('${category}', ${index - base.length})" title="حذف الوجبة"><i class="fas fa-trash-alt"></i></button>` : ''}
+                    </div>
+                    <div class="meal-ingredients">${meal.ingredients}</div>
+                </div>`;
+            });
+
+            html += `<button class="add-meal-btn" onclick="toggleAddForm('${category}')"><i class="fas fa-plus-circle"></i> إضافة وجبة</button>
+            <div class="add-meal-form" id="addForm-${category}">
+                <input type="text" id="desc-${category}" placeholder="وصف الوجبة (مثال: سلطة فواكه)">
+                <input type="text" id="ingredients-${category}" placeholder="المكونات (مثال: تفاح، موز، عسل)">
+                <button onclick="addCustomMeal('${category}')">إضافة</button>
+            </div>`;
+
+            container.innerHTML = html;
+            const content = document.getElementById(category + 'Content');
+            if (content && content.classList.contains('open')) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+            }
+        }
+
+        window.toggleAddForm = function(category) {
+            const form = document.getElementById('addForm-' + category);
+            if (form) {
+                form.classList.toggle('active');
+                const content = document.getElementById(category + 'Content');
+                if (content && content.classList.contains('open')) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                }
+            }
+        };
+
+        window.addCustomMeal = function(category) {
+            const descInput = document.getElementById('desc-' + category);
+            const ingInput = document.getElementById('ingredients-' + category);
+            const desc = descInput ? descInput.value.trim() : '';
+            const ing = ingInput ? ingInput.value.trim() : '';
+            if (!desc || !ing) {
+                alert('الرجاء ملء الوصف والمكونات');
+                return;
+            }
+            customMeals[category].push({ desc, ingredients: ing });
+            saveCustomMeals();
+            renderMealList(category);
+            const form = document.getElementById('addForm-' + category);
+            if (form) form.classList.remove('active');
+            descInput.value = '';
+            ingInput.value = '';
+        };
+
+        window.deleteMeal = function(category, customIndex) {
+            if (confirm('هل أنت متأكد من حذف هذه الوجبة؟')) {
+                customMeals[category].splice(customIndex, 1);
+                saveCustomMeals();
+                renderMealList(category);
+            }
+        };
+
+        // المشروبات - بطاقة اليوم
+        const CYCLE_START_DATE = new Date('2026-06-01');
+        let currentVariableDrink = null;
+
+        function getTodayDrink() {
+            const today = new Date(); today.setHours(0,0,0,0);
+            const start = new Date(CYCLE_START_DATE); start.setHours(0,0,0,0);
+            const diffDays = Math.floor((today - start) / (1000*60*60*24));
+            if (diffDays < 0) return null;
+            const cycleDay = (diffDays % 5) + 1;
+            const drink = drinks.variables[cycleDay - 1];
+            return { ...drink, dayNumber: cycleDay, fullDate: today.toLocaleDateString('ar-EG', { weekday:'long', year:'numeric', month:'long', day:'numeric' }) };
+        }
+
+        window.randomizeVariableDrink = function() {
+            if (!currentVariableDrink) return;
+            const currentName = currentVariableDrink.name;
+            let newDrink;
+            do { newDrink = drinks.variables[Math.floor(Math.random() * drinks.variables.length)]; }
+            while (newDrink.name === currentName && drinks.variables.length > 1);
+            currentVariableDrink = { ...newDrink, dayNumber: currentVariableDrink.dayNumber, fullDate: currentVariableDrink.fullDate };
+            renderDailyDrinkCard();
+        };
+
+        function renderDailyDrinkCard() {
+            const container = document.getElementById('dailyDrinkCard');
+            if (!container) return;
+            if (!currentVariableDrink) {
+                const auto = getTodayDrink();
+                if (!auto) { container.innerHTML = `<div class="daily-drink-card" style="text-align:center;color:var(--text-muted);">لم تبدأ الدورة بعد (تبدأ من ${CYCLE_START_DATE.toLocaleDateString('ar-EG')})</div>`; return; }
+                currentVariableDrink = auto;
+            }
+            const d = currentVariableDrink;
+            container.innerHTML = `
+            <div class="daily-drink-card">
+                <div class="daily-drink-header"><i class="fas fa-mug-hot"></i> مشروبات اليوم</div>
+                <div class="daily-date">${d.fullDate}</div>
+                <div class="daily-essentials">
+                    ${drinks.essentials.map(e => `<div class="daily-pill"><i class="fas fa-check-circle"></i><span><strong>${e.name}</strong> <small>(${e.time})</small></span></div>`).join('')}
+                </div>
+                <div class="daily-variable">
+                    <button class="randomize-btn" onclick="randomizeVariableDrink()" title="تغيير المشروب الاختياري"><i class="fas fa-sync-alt"></i></button>
+                    <div class="var-title">🔄 المشروب الاختياري اليوم (اليوم ${d.dayNumber} في الدورة)</div>
+                    <div><strong>${d.name}</strong> <small>(${d.time})</small></div>
+                    <div class="var-ingredients">${d.ingredients}</div>
+                    <div class="var-benefit">${d.benefit}</div>
+                </div>
+            </div>`;
+        }
+
+        function renderDrinksLists() {
+            const container = document.getElementById('drinksList');
+            if (!container) return;
+            let html = '<div class="drinks-subsection"><h3>🔒 الثوابت اليومية (أعمدة الأساس)</h3>';
+            drinks.essentials.forEach(e => html += `<div class="drink-item"><div class="drink-time">${e.time}</div><div class="drink-desc">${e.name}<br><small>${e.ingredients}</small></div><div class="drink-benefit">${e.benefit}</div></div>`);
+            html += '</div><div class="drinks-subsection"><h3>🔄 المتغيرات اليومية (اختر مشروباً واحداً كل يوم)</h3>';
+            drinks.variables.forEach(v => html += `<div class="drink-item"><div class="drink-time">${v.time}</div><div class="drink-desc">${v.name}<br><small>${v.ingredients}</small></div><div class="drink-benefit">${v.benefit}</div></div>`);
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // التبديلات العامة
+        window.toggleSection = function(header) {
+            const section = header.closest('.accordion-section');
+            const content = section.querySelector('.section-content');
+            const icon = header.querySelector('i');
+            if (content.classList.contains('open')) {
+                closeSection(content);
+                if (icon) icon.style.transform = 'rotate(0deg)';
+            } else {
+                openSection(content);
+                if (icon) icon.style.transform = 'rotate(180deg)';
+            }
+        };
+
+        window.collapseSection = function(header) {
+            const section = header.closest('.accordion-section');
+            const content = section.querySelector('.section-content');
+            const icon = header.querySelector('i');
+            if (content.classList.contains('open')) {
+                closeSection(content);
+                if (icon) icon.style.transform = 'rotate(0deg)';
+                header.scrollIntoView({ behavior:'smooth', block:'start' });
+            }
+        };
+
+        window.toggleMainAccordion = function() {
+            const main = document.getElementById('mainContent');
+            const icon = document.querySelector('.main-header i');
+            if (main.classList.contains('open')) {
+                main.classList.remove('open');
+                main.style.maxHeight = '0';
+                if (icon) icon.style.transform = 'rotate(0deg)';
+            } else {
+                main.classList.add('open');
+                main.style.maxHeight = '9999px';
+                if (icon) icon.style.transform = 'rotate(180deg)';
+            }
+        };
+
+        // التهيئة الأولية
+        loadCustomMeals();
+        renderMealList('breakfast');
+        renderMealList('lunch');
+        renderMealList('dinner');
+        renderSeasonalFruits();
+        renderDailyDrinkCard();
+        renderDrinksLists();
+
+        const breakfastContent = document.getElementById('breakfastContent');
+        if (breakfastContent) openSection(breakfastContent);
+        const fruitsContent = document.getElementById('fruitsContent');
+        if (fruitsContent) openSection(fruitsContent);
+        const drinksContent = document.getElementById('drinksContent');
+        if (drinksContent) openSection(drinksContent);
+        
+        const mainContent = document.getElementById('mainContent');
+        if (mainContent) {
+            mainContent.classList.add('open');
+            mainContent.style.maxHeight = '9999px';
+        }
+    })();
+</script>
+</body>
+</html>
